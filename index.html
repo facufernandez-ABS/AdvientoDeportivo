@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4aa8">
+<title>Adviento en la sala</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: entrenador claro y directo, como la pizarra de un club
+   IDEA: calendario de adviento sobre una cancha de cemento azul: 30 puertitas que se abren día a día
+   PICTURE: la rutina del día, grande arriba, con su temporizador; debajo las puertitas
+   COLOUR and TYPE: azul cancha dominante, blanco de línea, amarillo pelota como acento; Barlow Condensed para números, Barlow para texto
+   LAYOUT: banda azul con título y progreso, tarjeta de hoy, grilla de puertitas, notas; una columna en el celular */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f9,#0a1430);--card:light-dark(#ffffff,#13214a);--ink:light-dark(#0f1a3a,#eef2ff);
+--mute:light-dark(#5a6688,#9aa8cf);--line:light-dark(#d7deec,#26386b);--court:#1f4aa8;--court2:#173a86;--ball:#d6f03c;--ballink:#1d2a05;--red:#d8343f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,.num,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+header{background:var(--court);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:14px max(3vw,10px);border:2px solid rgba(255,255,255,.28);border-radius:4px;pointer-events:none}
+header::after{content:"";position:absolute;top:14px;bottom:14px;left:50%;border-left:2px solid rgba(255,255,255,.18);pointer-events:none}
+header .wrap{position:relative;z-index:1}
+h1{font-size:clamp(34px,7vw,52px);text-wrap:balance}
+.sub{opacity:.85;margin:6px 0 18px}
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dots{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;flex:1 1 260px}
+.dots i{height:10px;border-radius:5px;background:rgba(255,255,255,.22)}
+.dots i.d{background:var(--ball)}
+.stat{font-size:15px;white-space:nowrap}.stat b{font-family:"Barlow Condensed";font-size:26px;margin-right:4px}
+main{padding-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:22px}
+.kicker{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 4px}
+h2{font-size:clamp(30px,5vw,42px);text-wrap:balance}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.tag{font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.tag.hot{background:var(--red);color:#fff;border-color:var(--red)}
+.tag.soft{background:var(--court);color:#fff;border-color:var(--court)}
+.intro{color:var(--mute);margin:10px 0 0}
+.block{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.bh h3{margin:0;font-size:19px}
+.bh p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ex{list-style:none;margin:10px 0 0;padding:0}
+.ex li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 10px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ex li:last-child{border-bottom:0}
+.ex input{appearance:none;width:28px;height:28px;margin:8px;border:2px solid var(--line);border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.ex input:checked{background:var(--ball);border-color:var(--ball)}
+.ex input:checked::after{content:"";width:8px;height:14px;border:solid var(--ballink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.ex input:focus-visible,button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.en{font-weight:600;padding-top:9px}.en small{display:block;font-weight:400;color:var(--mute);font-size:14px;line-height:1.4}
+.dose{font-family:"Barlow Condensed";font-weight:600;font-size:19px;padding-top:7px;white-space:nowrap;text-align:right}
+li.ok .en{opacity:.55}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--court);background:transparent;color:var(--ink);cursor:pointer}
+:root[data-theme=dark] button,:root:not([data-theme=light]) button{border-color:light-dark(var(--court),#5b7fd6)}
+button.go{background:var(--court);color:#fff;border-color:var(--court)}
+button.ball{background:var(--ball);color:var(--ballink);border-color:var(--ball)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.swap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+.cal h2{font-size:30px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.door{aspect-ratio:1/1.05;border-radius:12px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;min-height:44px;position:relative;color:var(--ink)}
+.door .num{font-size:clamp(26px,5vw,36px)}
+.door .wd{font-size:13px;color:var(--mute)}
+.door.locked{background:repeating-linear-gradient(135deg,var(--card) 0 8px,var(--bg) 8px 16px);color:var(--mute)}
+.door.locked svg{position:absolute;top:6px;right:6px;width:14px;height:14px;opacity:.6}
+.door.done{background:var(--ball);border-color:var(--ball);color:var(--ballink)}.door.done .wd{color:var(--ballink)}
+.door.today{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 30%,transparent)}
+.door.sel{outline:3px solid var(--court);outline-offset:2px}
+.msg{min-height:24px;color:var(--mute);margin:12px 0 0;font-size:15px}
+.notes{color:var(--mute);font-size:15px}.notes h3{color:var(--ink);font-size:18px;margin:0 0 6px}.notes ul{padding-left:20px;margin:6px 0}
+.timer{position:fixed;left:0;right:0;bottom:0;background:var(--court2);color:#fff;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:none;z-index:5}
+.timer.on{display:block}
+.tw{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tw .big{font-size:52px;min-width:2.6ch;text-align:center;font-variant-numeric:tabular-nums}
+.tw .lab{flex:1 1 160px;line-height:1.3}.tw .lab b{display:block;font-size:17px}.tw .lab span{opacity:.8;font-size:14px}
+.tw button{border-color:#fff;color:#fff}
+.timer.work{background:var(--red)}
+.empty{text-align:center;padding:30px 10px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.ex li{grid-template-columns:40px 1fr}.dose{grid-column:2;text-align:left;padding-top:0}.tw .big{font-size:44px}}
+@media(prefers-reduced-motion:no-preference){.door:not(.locked){transition:transform .15s}.door:not(.locked):active{transform:scale(.95)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Adviento en la sala</h1>
+  <p class="sub" id="sub">Diciembre 2026 · una puertita por día, del 2 al 31</p>
+  <div class="prog"><div class="dots" id="dots"></div><div class="stat" id="stat"></div></div>
+</div></header>
+
+<main class="band" style="padding-top:20px"><div class="wrap">
+  <section class="card" id="day"></section>
+
+  <section class="card cal">
+    <h2>Las puertitas</h2>
+    <p class="intro" style="margin:0">Cada una se abre el día que le toca. Las anteriores quedan abiertas para repasar o marcar.</p>
+    <div class="grid" id="grid"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="card notes">
+    <h3>Cómo usarla</h3>
+    <ul>
+      <li><b>Peso liviano:</b> elegí un peso con el que termines cada serie sintiendo que te quedaban 3 o 4 repeticiones más.</li>
+      <li><b>Los días de tenis</b> (lunes, miércoles y viernes) tocan sesiones cortas de core y prevención. Los otros días, sesiones fuertes. Si un martes o jueves jugás, usá el botón "Hoy juego tenis".</li>
+      <li><b>Grasa abdominal:</b> no se puede quemar grasa de una zona puntual. La panza baja con el gasto total de energía y la alimentación; el core fuerte hace que se note y te protege la espalda en el saque.</li>
+      <li>Si algo duele (dolor punzante, no cansancio), cortá ese ejercicio y seguí con el siguiente.</li>
+    </ul>
+  </section>
+</div></main>
+
+<div class="timer" id="timer" role="timer" aria-live="polite"><div class="tw">
+  <div class="big" id="tt">0</div>
+  <div class="lab"><b id="tl">—</b><span id="tn"></span></div>
+  <button id="tp">Pausa</button><button id="tx">Cerrar</button>
+</div></div>
+
+<script>
+{
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const DOW=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DW=['dom','lun','mar','mié','jue','vie','sáb'];
+const P=[{r:3,w:30,s:30,lr:2,h:25},{r:3,w:40,s:20,lr:3,h:30},{r:4,w:40,s:20,lr:3,h:35},{r:4,w:45,s:15,lr:3,h:40},{r:4,w:45,s:15,lr:3,h:40}];
+const wk=d=>d<=6?0:d<=13?1:d<=20?2:d<=27?3:4;
+const FASE=['Semana 1 · adaptación','Semana 2 · construcción','Semana 3 · subida','Semana 4 · pico','Cierre del año'];
+
+const S={get(k){try{return JSON.parse(localStorage.getItem('adv26-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('adv26-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* bloques comunes */
+const actL={name:'Activación',info:'5 min, suave',ex:[['Bici o elíptico suave','3 min','Ritmo de charla'],['Movilidad de cadera 90/90','6 por lado','Sentado, girá las rodillas de un lado al otro'],['Rotación torácica en cuadrupedia','8 por lado','Mano en la nuca, abrí el codo hacia el techo']]};
+const actI={name:'Calentamiento',info:'7 min',ex:[['Remo ergómetro o bici','4 min','Subí el ritmo de a poco'],['Zancada con rotación de tronco','6 por lado','Girá hacia la pierna de adelante'],['Sentadilla profunda con apertura','8','Codos empujan las rodillas hacia afuera'],['Rotación externa de hombro con banda','12','Codo pegado al cuerpo'],['Saltitos de split step','3 × 10 s','Como esperando el saque del rival']]};
+const calma={name:'Vuelta a la calma',info:'4 min',ex:[['Estiramiento de flexor de cadera','30 s por lado',''],['Estiramiento de isquios','30 s por lado',''],['Estiramiento de hombro posterior','30 s por lado','Brazo cruzado sobre el pecho'],['Respiración lenta tumbado','1 min','Inhalá 4 s, exhalá 6 s']]};
+
+function circ(name,p,ex,extra){return{name,info:`${p.r} rondas · ${p.w} s trabajo / ${p.s} s pausa${extra||''}`,timer:{work:p.w,rest:p.s,rounds:p.r},ex:ex.map(e=>[e[0],p.w+' s',e[1]])}}
+function core(p,ex){return{name:'Core',info:`${p.lr} rondas en circuito · ${p.h} s por ejercicio, 15 s entre uno y otro`,timer:{work:p.h,rest:15,rounds:p.lr},ex}}
+function prev(p,ex){return{name:'Prevención para tenis',info:`${p.lr} series de cada uno · 30 s de pausa`,timer:{rest:30},ex}}
+
+const LIGHT=[
+ p=>({title:'Core antirrotación y hombro',ex:[actL,
+   core(p,[['Pallof press en polea',`${p.h} s alternando lados`,'Brazos estirados, que el tronco no gire'],['Plancha frontal',`${p.h} s`,'Glúteos apretados, sin hundir la cadera'],['Dead bug',`${p.h} s`,'Zona lumbar pegada al piso'],['Plancha lateral',`${p.h} s (alterná lado por ronda)`,'Línea recta de cabeza a pies']]),
+   prev(p,[['Rotación externa en polea o banda a 90°','12 por lado','Muy liviano, controlado'],['Face pull en polea','12','Tirá hacia la frente, abrí codos'],['Y-T-W en banco inclinado','6 de cada letra','Discos de 1 a 2 kg o sin peso']]),calma]}),
+ p=>({title:'Core rotacional y cadera',ex:[actL,
+   core(p,[['Leñador en polea de alta a baja',`${p.h} s alternando lados`,'El giro sale de la cadera, como un drive'],['Bird dog',`${p.h} s`,'Brazo y pierna contrarios, lento'],['Hollow hold',`${p.h} s`,'Si cuesta, rodillas flexionadas'],['Roll-out con rueda o pelota suiza',`${p.h} s`,'Solo hasta donde no se arquee la espalda']]),
+   prev(p,[['Plancha Copenhague',`${Math.round(p.h*.6)} s por lado`,'Aductor fuerte para los cambios de dirección'],['Caminata lateral con banda (monster walk)','10 pasos por lado','Banda sobre las rodillas, cadera baja'],['Puente de glúteo a una pierna','10 por lado','Pausa de 1 s arriba']]),calma]}),
+ p=>({title:'Core, tobillo y antebrazo',ex:[actL,
+   core(p,[['Plancha con toques de hombro',`${p.h} s`,'Pies separados, que la cadera no se mueva'],['Paseo del granjero a una mano',`${p.h} s y cambiás de mano`,'Mancuerna o kettlebell, tronco derecho'],['Crunch inverso',`${p.h} s`,'Despegá la cadera, sin envión'],['Plancha lateral con elevación de cadera',`${p.h} s (alterná lado por ronda)`,'Bajá y subí la cadera despacio']]),
+   prev(p,[['Elevación de talones a una pierna','12 por lado','Bajada lenta de 3 s'],['Equilibrio a una pierna en bosu o almohadón','30 s por lado','Ojos cerrados si te resulta fácil'],['Extensión de muñeca excéntrica con mancuerna','15 por lado','2 a 3 kg; previene el codo de tenista']]),calma]})
+];
+
+const INT={
+ A:p=>({title:'Piernas y potencia',ex:[actI,
+   {name:'Potencia',info:'Explosivo, con descanso completo',timer:{rest:60},ex:[['Saltos al cajón bajo',`${p.r} × 5`,'Caé suave y bajate caminando'],['Saltos laterales tipo patinador',`${p.r} × 8 por lado`,'Frená sobre una pierna 1 s']]},
+   circ('Circuito de fuerza',p,[['Sentadilla goblet con kettlebell','Pecho alto, bajá hasta paralelo'],['Zancada lateral con mancuerna','Alterná lados'],['Peso muerto rumano con mancuernas','Cadera atrás, espalda neutra'],['Subida al cajón','Alterná piernas'],['Swing con kettlebell','La fuerza sale de la cadera']]),
+   {name:'Final',info:`${[6,6,8,8,8][wk.cur]} intervalos de 20 s fuerte / 40 s suave`,timer:{work:20,rest:40,rounds:[6,6,8,8,8][wk.cur],labels:['Bici a fondo']},ex:[['Bici de spinning o assault bike',`${[6,6,8,8,8][wk.cur]} × 20 s`,'Fuerte de verdad en los 20 s']]},calma]}),
+ B:p=>({title:'Tren superior y rotación',ex:[actI,
+   {name:'Potencia',info:'Balón medicinal de 3 a 4 kg',timer:{rest:45},ex:[['Lanzamiento rotacional contra la pared',`${p.r} × 8 por lado`,'Como un drive: piernas, cadera y después brazos'],['Slam de balón medicinal',`${p.r} × 8`,'Extendete arriba y tirá con todo el cuerpo']]},
+   circ('Circuito de fuerza',p,[['Remo en TRX','Cuerpo como una tabla'],['Flexiones de brazos','Con rodillas apoyadas si hace falta'],['Press de hombro a una mano de pie','Mancuerna liviana, tronco firme'],['Remo a una mano con mancuerna','Alterná brazo por ronda'],['Escaladores (mountain climbers)','Rápidos, cadera baja']]),
+   {name:'Final',info:`${[3,3,4,4,4][wk.cur]} intervalos en remo ergómetro`,timer:{work:60,rest:60,rounds:[3,3,4,4,4][wk.cur],labels:['Remo fuerte']},ex:[['Remo ergómetro','1 min fuerte / 1 min suave','Empujá con piernas primero']]},calma]}),
+ C:p=>({title:'Cuerpo completo metabólico',ex:[actI,
+   {name:'Agilidad de cancha',info:'4 series · 20 s de trabajo, 40 s de pausa',timer:{work:20,rest:40,rounds:4,labels:['Desplazamientos']},ex:[['Split step + desplazamiento lateral entre conos','4 × 20 s','Conos a 3 m, pasos cortos'],['Escalera de agilidad','2 pasadas por pie','Si no hay escalera, cinta en el piso']]},
+   {name:'AMRAP',info:`Todas las rondas que puedas en ${[12,14,15,16,16][wk.cur]} min, a ritmo sostenido`,timer:{work:[12,14,15,16,16][wk.cur]*60,rest:0,rounds:1,labels:['AMRAP']},ex:[['Swing con kettlebell','10',''],['Thruster con mancuernas livianas','8','Sentadilla y empuje arriba en un movimiento'],['Remo en TRX','10',''],['Escaladores','12 por lado',''],['Anotá tus rondas','—','Para compararte la semana siguiente']]},
+   {name:'Final',info:'5 intervalos de 30 s / 30 s',timer:{work:30,rest:30,rounds:5,labels:['Sogas']},ex:[['Sogas de batalla (battle ropes)','5 × 30 s','Ondas alternadas, rodillas flexionadas']]},calma]}),
+ D:p=>({title:'Intervalos, agilidad y core',ex:[actI,
+   {name:'Intervalos',info:`${[8,8,10,10,10][wk.cur]} rondas de 1 min fuerte / 1 min suave`,timer:{work:60,rest:60,rounds:[8,8,10,10,10][wk.cur],labels:['Fuerte']},ex:[['Cinta, bici o elíptico (elegí uno)',`${[8,8,10,10,10][wk.cur]} × 1 min`,'Fuerte = te cuesta hablar']]},
+   {name:'Agilidad',info:'5 series · 1 min de pausa',timer:{rest:60},ex:[['Abanico de conos (5 conos en semicírculo)','5 pasadas','Salí del centro, tocá cada cono y volvé, como cubriendo la cancha']]},
+   core(P[wk.cur],[['Pallof press en polea',`${P[wk.cur].h} s alternando lados`,''],['Paseo del granjero a una mano',`${P[wk.cur].h} s y cambiás`,''],['Plancha frontal',`${P[wk.cur].h} s`,'']]),calma]})
+};
+
+const XMAS={title:'Navidad en movimiento',tags:['Liviano','25 min'],intro:'Rutina sin peso: sirve en la sala o en casa si el club está cerrado.',ex:[actL,
+  circ('Circuito sin peso',{r:3,w:40,s:20},[['Sentadillas','Lento al bajar'],['Flexiones de brazos',''],['Zancadas alternadas',''],['Plancha frontal',''],['Puente de glúteo',''],['Escaladores','']]),calma]};
+
+const RETO=p=>({title:'Reto de fin de año',tags:['Fuerte','40 min'],intro:'El cierre: 20 minutos para ver todo lo que ganaste en el mes. Anotá cuántas rondas hiciste.',ex:[actI,
+  {name:'Reto 20 minutos',info:'Todas las rondas que puedas, con buena técnica',timer:{work:1200,rest:0,rounds:1,labels:['Reto']},ex:[['Swing con kettlebell','10',''],['Sentadilla goblet','10',''],['Slam de balón medicinal','10',''],['Remo en TRX','10',''],['Remo ergómetro','200 m','']]},
+  {name:'Último desafío',info:'Una sola vez',timer:{rest:60},ex:[['Plancha frontal al máximo','1 intento','Anotá el tiempo']]},calma]});
+
+/* qué toca cada día */
+function session(d){
+  const dt=new Date(2026,11,d),w=wk(d),p=P[w],dow=dt.getDay();wk.cur=w;
+  if(d===25)return Object.assign({kind:'L'},XMAS);
+  if(d===31)return Object.assign({kind:'I'},RETO(p));
+  if(dow===1||dow===3||dow===5){
+    let n=0;for(let i=2;i<d;i++){const x=new Date(2026,11,i).getDay();if((x===1||x===3||x===5)&&i!==25)n++}
+    const s=LIGHT[n%3](p);return Object.assign({kind:'L',tags:['Día de tenis','Liviano','25-30 min']},s);
+  }
+  const key={2:'A',4:'B',6:'C',0:'D'}[dow];let s=INT[key](p);
+  const out=Object.assign({kind:'I',tags:['Fuerte','40-45 min'],alt:true},s);
+  if(d===24){out.title='Nochebuena exprés: '+s.title.toLowerCase();out.tags=['Fuerte','30 min'];out.intro='Versión corta: hacé una ronda menos del circuito y salteá el final si vas justo.';}
+  return out;
+}
+function lightFor(d){const p=P[wk(d)];return Object.assign({kind:'L',tags:['Versión día de tenis','Liviano','25-30 min']},LIGHT[d%3](p))}
+
+/* fecha de hoy */
+const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),D=now.getDate();
+const today=(Y===2026&&M===11)?D:(Y>2026?99:0);
+let sel=Math.min(Math.max(today,2),31);
+const $=id=>document.getElementById(id);
+
+function done(d){return !!S.get('done-'+d)}
+function render(){
+  /* progreso */
+  let tot=0,dots='';for(let d=2;d<=31;d++){const k=done(d);if(k)tot++;dots+=`<i class="${k?'d':''}" title="${d}"></i>`}
+  $('dots').innerHTML=dots;
+  let st=0;for(let d=Math.min(today,31);d>=2;d--){if(done(d))st++;else if(d!==today)break}
+  $('stat').innerHTML=`<b>${tot}</b>de 30 · racha <b style="margin-left:6px">${st}</b>`;
+  /* puertitas */
+  let g='';for(let d=2;d<=31;d++){const dt=new Date(2026,11,d),open=d<=today;
+    g+=`<button class="door ${open?'':'locked'} ${done(d)?'done':''} ${d===today?'today':''} ${d===sel&&open?'sel':''}" data-d="${d}" aria-label="${DOW[dt.getDay()]} ${d}${open?'':' (cerrada)'}">${open?'':LOCK}<span class="num">${d}</span><span class="wd">${DW[dt.getDay()]}</span></button>`}
+  $('grid').innerHTML=g;
+  renderDay();
+}
+function renderDay(){
+  const el=$('day');
+  if(today<2){el.innerHTML=`<div class="empty"><p class="kicker">Todavía no arrancó</p><h2>La primera puertita se abre el miércoles 2</h2></div>`;return}
+  const d=sel,dt=new Date(2026,11,d);
+  let s=session(d);const tn=s.alt&&S.get('t-'+d);if(tn)s=lightFor(d);
+  const label=d===today?'Hoy':DOW[dt.getDay()][0].toUpperCase()+DOW[dt.getDay()].slice(1);
+  let h=`<p class="kicker">${label} ${DOW[dt.getDay()]===label.toLowerCase()?'':DOW[dt.getDay()]} ${d} de diciembre · ${FASE[wk(d)]}</p><h2>${s.title}</h2>
+  <div class="meta">${(s.tags||[]).map((t,i)=>`<span class="tag ${t==='Fuerte'?'hot':t==='Liviano'?'soft':''}">${t}</span>`).join('')}</div>
+  ${s.intro?`<p class="intro">${s.intro}</p>`:''}
+  ${s.alt?`<div class="swap">${tn?'Estás viendo la versión liviana porque hoy jugás tenis.':'¿Hoy jugás tenis? Cambiá a la versión liviana.'}<button id="tsw">${tn?'Volver a la sesión fuerte':'Hoy juego tenis'}</button></div>`:''}`;
+  s.ex.forEach((b,bi)=>{
+    const tb=b.timer?`<button class="go" data-b="${bi}">${b.timer.work?'Iniciar temporizador':'Descanso '+b.timer.rest+' s'}</button>`:'';
+    h+=`<div class="block"><div class="bh"><div><h3>${b.name}</h3><p>${b.info}</p></div>${tb}</div><ul class="ex">`+
+    b.ex.map((e,ei)=>{const k=`c-${d}-${tn?'t':''}${bi}-${ei}`,c=S.get(k);
+      return `<li class="${c?'ok':''}"><input type="checkbox" data-k="${k}" ${c?'checked':''} aria-label="${e[0]}"><div class="en">${e[0]}${e[2]?`<small>${e[2]}</small>`:''}</div><div class="dose">${e[1]}</div></li>`}).join('')+`</ul></div>`;
+  });
+  const dn=done(d);
+  h+=`<div class="actions"><button class="${dn?'':'ball'}" id="dn">${dn?'Desmarcar el día':'Marcar el día como hecho'}</button></div>`;
+  el.innerHTML=h;
+  el._s=s;
+}
+
+/* temporizador */
+let T={q:[],i:0,left:0,iv:null,ac:null};
+function beep(f,ms){try{T.ac=T.ac||new (window.AudioContext||window.webkitAudioContext)();const o=T.ac.createOscillator(),g=T.ac.createGain();o.frequency.value=f;o.connect(g);g.connect(T.ac.destination);g.gain.value=.15;o.start();o.stop(T.ac.currentTime+ms/1000)}catch(e){}}
+function startTimer(b){
+  const t=b.timer,q=[];
+  if(t.work){const names=t.labels||b.ex.map(e=>e[0]);q.push({l:'Preparate',n:names[0],s:5,w:0});
+    for(let r=1;r<=t.rounds;r++)names.forEach((n,i)=>{q.push({l:n,n:`Ronda ${r} de ${t.rounds}`,s:t.work,w:1});
+      const last=r===t.rounds&&i===names.length-1;if(t.rest&&!last)q.push({l:'Pausa',n:'Sigue: '+(names[i+1]||names[0]),s:t.rest,w:0})});}
+  else q.push({l:'Descanso',n:'Respirá y preparate para la próxima serie',s:t.rest,w:0});
+  clearInterval(T.iv);T.q=q;T.i=0;T.left=q[0].s;T.run=true;beep(660,120);show();$('timer').classList.add('on');$('tp').textContent='Pausa';
+  T.iv=setInterval(tick,1000);
+}
+function tick(){if(!T.run)return;T.left--;if(T.left<=3&&T.left>0)beep(520,80);
+  if(T.left<=0){T.i++;if(T.i>=T.q.length){beep(880,400);clearInterval(T.iv);$('tl').textContent='¡Listo!';$('tn').textContent='Bloque terminado';$('tt').textContent='✓';$('timer').classList.remove('work');return}
+    T.left=T.q[T.i].s;beep(T.q[T.i].w?880:440,220);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+  show()}
+function fmt(s){return s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s)}
+function show(){const p=T.q[T.i];$('tt').textContent=fmt(T.left);$('tl').textContent=p.l;$('tn').textContent=p.n;$('timer').classList.toggle('work',!!p.w)}
+$('tp').onclick=()=>{T.run=!T.run;$('tp').textContent=T.run?'Pausa':'Seguir'};
+$('tx').onclick=()=>{clearInterval(T.iv);$('timer').classList.remove('on')};
+
+/* eventos */
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.door');if(!b)return;const d=+b.dataset.d;
+  if(d>today){const dt=new Date(2026,11,d);$('msg').textContent=`La puertita ${d} se abre el ${DOW[dt.getDay()]} ${d}. Sin adelantos.`;return}
+  $('msg').textContent='';sel=d;render();$('day').scrollIntoView({behavior:'smooth',block:'start'})});
+$('day').addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.b!==undefined){startTimer($('day')._s.ex[+t.dataset.b]);return}
+  if(t.id==='tsw'){S.set('t-'+sel,!S.get('t-'+sel));renderDay();return}
+  if(t.id==='dn'){S.set('done-'+sel,!done(sel));render();return}});
+$('day').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.set(k,e.target.checked);e.target.closest('li').classList.toggle('ok',e.target.checked)});
+if(today>=2&&today<=31)$('sub').textContent=`Diciembre 2026 · hoy se abre la puertita ${today}`;
+if(today>31)$('sub').textContent='Diciembre 2026 · calendario completo';
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
